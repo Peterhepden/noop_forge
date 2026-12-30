@@ -1,0 +1,20 @@
+name: Tools on the clean change
+on:
+  push:
+    branches: [tools-only]
+permissions:
+  contents: read
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pyyaml
+      - name: Back to the clean change
+        run: git checkout -q HEAD~1 && git log -1 --format=%B && git fetch -q https://github.com/DX23876/noop_forge.git main:base
+      - run: python3 Tools/test_inventory.py; python3 Tools/test_inventory.py --write; git diff --stat; git diff | head -40
+      - run: python3 Tools/check_platform_parity.py base; python3 Tools/i18n_audit.py --ci base
+      - run: cd Tools && python3 -m unittest test_inventory test_ci_workflows
