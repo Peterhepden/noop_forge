@@ -1,0 +1,41 @@
+# Only on this branch: checks the double-tap change on the current main before it is offered.
+name: Check on main, Xcode 27
+on:
+  push:
+    branches: [check-main-27]
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - run: brew install xcodegen
+      - uses: actions/cache@v4
+        with:
+          path: Vendor/Nomic
+          key: nomic-${{ hashFiles('Tools/bootstrap-nomic.sh') }}
+      - run: Tools/bootstrap-nomic.sh
+      - run: xcodegen generate
+      - name: iPhone tests
+        run: |
+          set -o pipefail
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k,v in d.items() if 'iOS-27' in k for x in v if x['name'].startswith('iPhone')][0])")
+          xcodebuild test -scheme NOOPiOS -configuration Debug -destination "platform=iOS Simulator,id=$ID" \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO SWIFT_COMPILATION_MODE=wholemodule \
+            | grep -E "error:|DoubleTap|failed|Executed|TEST "
+  mac:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Mac build
+        run: |
+          set -o pipefail
+          xcodebuild -scheme Strand -configuration Debug -destination 'platform=macOS' SWIFT_COMPILATION_MODE=wholemodule \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | grep -E "error:|BUILD"
