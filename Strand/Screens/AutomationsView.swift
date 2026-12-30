@@ -367,6 +367,9 @@ struct AutomationsView: View {
                 if behavior.doubleTapAction == .runShortcut {
                     shortcutField(String(localized: "Shortcut name"), text: $behavior.doubleTapShortcut)
                 }
+                #if os(iOS)
+                if behavior.doubleTapAction == .webRequest { DoubleTapWebAddressRow() }
+                #endif
                 HStack {
                     Button {
                         model.runMacAction(behavior.doubleTapAction, shortcut: behavior.doubleTapShortcut)
@@ -1000,12 +1003,13 @@ struct AutomationsView: View {
     // MARK: - Helpers
 
     /// Double-tap actions offered in the picker. The "Lock the Mac" action can't work on iPhone
-    /// (a third-party app can't lock iOS), so it's dropped there.
+    /// (a third-party app can't lock iOS), so it's dropped there. "Call a web address" is there because an
+    /// iPhone runs a Shortcut only while NOOP is on screen; the Mac has no such limit.
     private var doubleTapOptions: [MacActionKind] {
         #if os(iOS)
         MacActionKind.allCases.filter { $0 != .lockScreen }
         #else
-        MacActionKind.allCases
+        MacActionKind.allCases.filter { $0 != .webRequest }
         #endif
     }
 
