@@ -17,6 +17,16 @@ approximate; downloads are on the [Releases](https://github.com/NoopApp/noop/rel
 
 ---
 
+## Unreleased: A strap double-tap can call a web address (iPhone)
+
+- **"Call a web address" is a new double-tap action.** It sends one empty request to an address you type, such as a
+  Home Assistant webhook, so a double-tap can switch your lights. Unlike "Run a Shortcut…", which iOS allows only while
+  Forge is on screen, it also works from the background and with the iPhone locked.
+- **Off until you choose it, and nothing about you is sent.** Plain HTTP is accepted only inside your own network or
+  Tailnet, and the address is kept in the iPhone's keychain.
+
+**Analysis migration required: no.** No stored value or score is touched.
+
 ## Unreleased: German wording corrected throughout
 
 - **A tester went through the German catalogue by hand.** Pilleus corrected what an automatic pass had

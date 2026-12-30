@@ -13,6 +13,7 @@ enum MacActionKind: String, Codable, CaseIterable, Identifiable {
     case hapticClock
     case workout
     case runShortcut
+    case webRequest
 
     var id: String { rawValue }
     var label: String {
@@ -25,6 +26,7 @@ enum MacActionKind: String, Codable, CaseIterable, Identifiable {
         case .hapticClock: return String(localized: "Buzz the time")
         case .workout:     return String(localized: "Start or finish a workout")
         case .runShortcut: return String(localized: "Run a Shortcut…")
+        case .webRequest:  return String(localized: "Call a web address")
         }
     }
     var symbol: String {
@@ -37,6 +39,7 @@ enum MacActionKind: String, Codable, CaseIterable, Identifiable {
         case .hapticClock: return "clock.fill"
         case .workout:     return "figure.run"
         case .runShortcut: return "bolt.fill"
+        case .webRequest:  return "network"
         }
     }
 }
