@@ -1,0 +1,27 @@
+# Only on this branch: checks the double-tap change on the current main before it is offered.
+name: Check on 13.2.0
+on:
+  push:
+    branches: [check-13.2.0]
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - run: brew install xcodegen
+      - uses: actions/cache@v4
+        with:
+          path: Vendor/Nomic
+          key: nomic-${{ hashFiles('Tools/bootstrap-nomic.sh') }}
+      - run: Tools/bootstrap-nomic.sh
+      - run: xcodegen generate
+      - name: iPhone tests
+        run: |
+          set -o pipefail
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k,v in d.items() if 'iOS-26' in k for x in v if x['name'].startswith('iPhone')][0])")
+          xcodebuild test -scheme NOOPiOS -configuration Debug -destination "platform=iOS Simulator,id=$ID" \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO SWIFT_COMPILATION_MODE=wholemodule \
+            | grep -E "error:|DoubleTap|failed|Executed|TEST "
