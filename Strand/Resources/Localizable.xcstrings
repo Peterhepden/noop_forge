@@ -201017,6 +201017,64 @@
         }
       }
     },
+    "Call a web address" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webadresse aufrufen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llamar a una dirección web"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appeler une adresse web"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiama un indirizzo web"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wywołaj adres internetowy"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chamar um endereço web"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вызвать веб-адрес"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调用网址"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "呼叫網址"
+          }
+        }
+      }
+    },
     "Calibrate against Apple Watch" : {
       "localizations" : {
         "de" : {
@@ -487292,6 +487350,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "傳送實驗性協定查詢並將回覆記錄到手環日誌中。也會啟用實驗性的 5/MG 手環鬧鐘。"
+          }
+        }
+      }
+    },
+    "Sends an empty request to this address, also while Forge is in the background. The address is kept in the iPhone's keychain." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet eine leere Anfrage an diese Adresse, auch wenn Forge im Hintergrund läuft. Die Adresse wird im Schlüsselbund des iPhone gespeichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía una solicitud vacía a esta dirección, también con Forge en segundo plano. La dirección se guarda en el llavero del iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoie une requête vide à cette adresse, même lorsque Forge est en arrière-plan. L’adresse est conservée dans le trousseau de l’iPhone."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia una richiesta vuota a questo indirizzo, anche con Forge in background. L’indirizzo è conservato nel portachiavi dell’iPhone."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysyła puste żądanie na ten adres, także gdy Forge działa w tle. Adres jest przechowywany w pęku kluczy iPhone’a."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envia um pedido vazio para este endereço, também com o Forge em segundo plano. O endereço é guardado no porta-chaves do iPhone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляет пустой запрос на этот адрес, в том числе когда Forge работает в фоне. Адрес хранится в связке ключей iPhone."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向此地址发送一个空请求，Forge 在后台时也会发送。地址保存在 iPhone 的钥匙串中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向此位址傳送一個空白要求，Forge 在背景時也會傳送。位址儲存在 iPhone 的鑰匙圈中。"
           }
         }
       }
@@ -845461,6 +845577,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這不是有效的 http 或 https 位址。"
+          }
+        }
+      }
+    },
+    "The address answered: HTTP %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Adresse hat geantwortet: HTTP %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dirección respondió: HTTP %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’adresse a répondu : HTTP %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’indirizzo ha risposto: HTTP %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adres odpowiedział: HTTP %lld"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O endereço respondeu: HTTP %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адрес ответил: HTTP %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该地址已响应：HTTP %lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該位址已回應：HTTP %lld"
           }
         }
       }

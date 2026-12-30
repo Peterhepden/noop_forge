@@ -70,6 +70,7 @@ Coach, press a send button (a report, a wish, a donation, a Hevy draft), export 
 | Weather (opt-in, §1.1j) | HTTPS GET to `api.open-meteo.com` and `archive-api.open-meteo.com` | A place rounded to about 10 km and dates; nothing about you |
 | Hevy (opt-in, §1.1d) | HTTPS REST, `api.hevyapp.com` | Your own Hevy workouts, exercises and routines in; a routine or workout draft out only after you press send on it |
 | Self-hosted push (Android and iPhone, Experimental, §1.1i, §1.5) | HTTPS (or HTTP inside your network or tailnet) to an endpoint you configure | One-way export of the record kinds the receiver accepts, the food diary included; with the inbox switch on, food blocks back from the same endpoint into the preview only |
+| Double-tap web address (iPhone, opt-in, §1.1k) | HTTPS (or HTTP inside your network or tailnet) to an address you typed | One empty request per strap double-tap; nothing about you, and the answer's text is not used |
 | Health Connect (Android, §1.3) | On-device | Android's Health Connect store ↔ NOOP, on the phone only |
 | Exercise media pack and ExerciseDB source (on request, §1.1e) | HTTPS download / GET | Public media archive or exercise definitions → device; no health payload |
 | Optional local access CLI (§1.4) | Local MCP over standard input/output | Bounded, read-only summaries from SQLite → the local client you launch |
@@ -339,6 +340,18 @@ the request comes from. The rounded place comes from the race's GPX file, or fro
 "Near where I train". The answer is kept in the local database. The addresses are built and the consent is checked in
 the shared core (`OpenMeteo`, `RaceWeatherKeeper`); only the request itself is each phone's
 (`StrandiOS/Forge/Race/RaceWeatherClient.swift`, `com.noop.core.CoreRace`). Not on the Mac.
+
+### 1.1k The double-tap web address on iPhone (optional, off by default)
+
+With "Call a web address" chosen under Strap Actions › Double-tap, each strap double-tap sends one POST with the
+body `{}` to the address you typed, for example a Home Assistant webhook. It carries no health data, no identifier and
+no account. "Test action" sends the same request; nothing else does. The address follows the self-hosted push's rule:
+HTTPS anywhere, plain HTTP only to private, link-local and tailnet addresses. Redirects are not followed, there is no
+retry, and of the answer only the HTTP status is shown.
+
+A webhook address works like a password, so it is kept in the Keychain (`ThisDeviceOnly`), never in UserDefaults or a
+backup, and the strap log names only the status or the kind of failure. The code is
+`StrandiOS/System/DoubleTapWebRequest.swift`.
 
 ### 1.2 The macOS sandbox (and what it means for the controlled network paths)
 

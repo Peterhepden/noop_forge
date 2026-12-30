@@ -3339,6 +3339,14 @@ final class AppModel: ObservableObject {
         case .hapticClock: ble.buzzTimeNow(is24h: Self.localeUses24HourClock)
         case .runShortcut: MacActions.runShortcut(shortcut)
         case .workout: StrapWorkoutControl.shared.tap()
+        case .webRequest:
+            #if os(iOS)
+            Task { [weak self] in
+                let outcome = await DoubleTapWebRequest.shared.send()
+                self?.live.append(log: Self.stamped("Web address → \(outcome?.logText ?? "none set")"))
+            }
+            #endif
+            // Not offered on the Mac, where a Shortcut runs with NOOP in the background too.
         }
     }
 
